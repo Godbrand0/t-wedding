@@ -24,6 +24,8 @@
     icon.className = icon.className.replace(/ (counting|ticked|oops)/g, "") + (look ? ` ${look}` : "");
   });
 
+  let reset; // puts the + back a moment after an upload
+
   // Each picture floats up out of the button as it is sent
   const flyAway = (blob, from) => {
     if (calm.matches) return;
@@ -79,6 +81,7 @@
     const name = encodeURIComponent(document.querySelector("#guest").value);
     const button = input.closest("label").querySelector(".fab-plus, .plus-icon");
     inputs.forEach((each) => (each.disabled = true));
+    clearTimeout(reset);
     document.body.classList.add("uploading");
     document.body.style.setProperty("--p", 0);
     let sent = 0;
@@ -105,7 +108,7 @@
       showOnButtons("✓", "ticked");
       hearts(button);
     } else showOnButtons("+", "oops");
-    setTimeout(() => showOnButtons("+"), 1800);
+    reset = setTimeout(() => showOnButtons("+"), 1800);
     input.value = "";
     inputs.forEach((each) => (each.disabled = false));
   }));

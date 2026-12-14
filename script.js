@@ -69,9 +69,14 @@
 
   let paused = false;
   const carousel = $(".carousel");
-  ["pointerenter", "focusin", "touchstart"].forEach((type) => carousel.addEventListener(type, () => (paused = true), { passive: true }));
-  ["pointerleave", "focusout"].forEach((type) => carousel.addEventListener(type, () => (paused = false)));
-  if (!still) setInterval(() => !paused && !document.hidden && go(current() + 1), 4500);
+  // a mouse or keyboard pauses it while there; a finger holds it for a while after the last touch
+  let restUntil = 0;
+  carousel.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && (paused = true));
+  carousel.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && (paused = false));
+  carousel.addEventListener("focusin", () => (paused = true));
+  carousel.addEventListener("focusout", () => (paused = false));
+  ["touchstart", "touchmove", "touchend", "touchcancel"].forEach((type) => carousel.addEventListener(type, () => (restUntil = Date.now() + 8000), { passive: true }));
+  if (!still) setInterval(() => !paused && Date.now() > restUntil && !document.hidden && go(current() + 1), 4500);
 
   /* ---------- Faded pictures at the sides ---------- */
   const sides = [$("#sideLeft"), $("#sideRight")];
@@ -132,17 +137,25 @@
   };
 
   const units = $("#units");
+  // the heading is read out by screen readers, so only write it when the words change
+  let heading = "";
+  const setHeading = (label, sub) => {
+    const words = `${label} ${sub || ""}`;
+    if (words === heading) return;
+    heading = words;
+    $("#phase").replaceChildren(label, ...(sub ? [el("small", "", sub)] : []));
+  };
   const tick = () => {
     const t = now();
     const phase = phaseOf(t);
     const bar = $("#bar");
 
     if (!phase) {
-      $("#phase").textContent = "Happily married 💍";
+      setHeading("Happily married 💍");
       units.replaceChildren(el("p", "", "Thank you for celebrating with us."));
       bar.hidden = true;
     } else {
-      $("#phase").replaceChildren(phase.label, ...(phase.sub ? [el("small", "", phase.sub)] : []));
+      setHeading(phase.label, phase.sub);
       const left = Math.max(0, phase.target - t);
       const parts = [["days", left / 864e5], ["hrs", (left / 36e5) % 24], ["mins", (left / 6e4) % 60], ["secs", (left / 1e3) % 60]];
       const wanted = left >= 864e5 ? parts : parts.slice(1);
@@ -203,15 +216,19 @@
     img.alt = "";
     img.loading = "lazy";
     const about = el("div", "about");
+    about.id = `about-${cards.length}`;
+    card.setAttribute("aria-controls", about.id);
     about.append(el("p", "tag", person.tag), ...person.bio.split("\n\n").map((text) => el("p", "", text)));
-    card.append(img, about);
-    card.addEventListener("click", () => {
+    card.append(img);
+    const frame = el("div", "frame");
+    frame.append(card, about);
+    frame.addEventListener("click", () => {
       const open = card.getAttribute("aria-expanded") !== "true";
       closeCards(card);
       card.setAttribute("aria-expanded", String(open));
     });
     cards.push(card);
-    item.append(card, el("b", "", person.name), el("span", "", person.role));
+    item.append(frame, el("b", "", person.name), el("span", "", person.role));
     $(list).append(item);
   }));
   document.addEventListener("keydown", (event) => event.key === "Escape" && closeCards());
