@@ -18,8 +18,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+  <!-- Loading screen: rings draw themselves, the names are written, then the page fades in -->
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <div class="loader-inner">
+      <svg class="loader-rings" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+        <circle pathLength="1" cx="44" cy="48" r="28"/>
+        <circle pathLength="1" cx="76" cy="48" r="28"/>
+        <path pathLength="1" d="M76 20l-5-6 5-7 5 7z"/>
+      </svg>
+      <p class="loader-names" data-names>Purdam &amp; Bolaji</p>
+      <p class="loader-date">19 · 12 · 2026</p>
+      <div class="loader-bar"><i id="loaderBar"></i></div>
+    </div>
+  </div>
+
   <!-- Hand-drawn vines, leaves, flowers and hearts used around the page (placed by script.js) -->
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
@@ -157,7 +172,7 @@
 
       <section class="panel" id="party" data-bg="3">
         <h2 class="script">Wedding Party</h2>
-        <p class="hint">Hover over a photo, or tap it on your phone, to meet them.</p>
+        <p class="hint">Tap a photo to read about each person and how they know the couple.</p>
         <h3>The Bride’s Side</h3>
         <ul class="party" id="brideSide"></ul>
         <h3>The Groom’s Side</h3>
@@ -210,6 +225,18 @@
   <p class="toast" id="toast" role="status" hidden></p>
 
   <dialog class="viewer" id="viewer"><img alt=""><p></p></dialog>
+
+  <!-- Wedding party: one person at a time, photo on the left and their story on the right -->
+  <dialog class="profile" id="profile" aria-labelledby="profileSide">
+    <p class="profile-side" id="profileSide"></p>
+    <button class="profile-close" id="profileClose" type="button" aria-label="Close">×</button>
+    <div class="profile-track" id="profileTrack"></div>
+    <div class="profile-nav">
+      <button class="profile-step" id="profilePrev" type="button"><span aria-hidden="true">‹</span> Previous</button>
+      <p class="profile-count" id="profileCount" aria-live="polite"></p>
+      <button class="profile-step" id="profileNext" type="button">Next <span aria-hidden="true">›</span></button>
+    </div>
+  </dialog>
 
   <script src="details.js"></script>
   <script src="script.js"></script>
