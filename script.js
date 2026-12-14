@@ -202,37 +202,70 @@
   });
   W.storyQA.forEach(([q, a]) => $("#storyQA").append(el("dt", "reveal", q), el("dd", "reveal", a)));
 
-  // Wedding party: photo cards that show how each person knows the couple on hover or tap
-  const cards = [];
-  const closeCards = (except) => cards.forEach((card) => card !== except && card.setAttribute("aria-expanded", "false"));
-  [["bride", "#brideSide"], ["groom", "#groomSide"]].forEach(([side, list]) => W.party[side].forEach((person) => {
+  // Wedding party: photo cards. Tapping one opens that side's people one at a time, starting with the one tapped.
+  const sideName = { bride: "The Bride's Side", groom: "The Groom's Side" };
+  [["bride", "#brideSide"], ["groom", "#groomSide"]].forEach(([side, list]) => W.party[side].forEach((person, i) => {
     const item = el("li", "member reveal pop");
     const card = el("button", "photo");
     card.type = "button";
-    card.setAttribute("aria-expanded", "false");
-    card.setAttribute("aria-label", `${person.name}, ${person.role}. Show how they know the couple`);
+    card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-label", `${person.name}, ${person.role}. Read more`);
     const img = el("img");
     img.src = person.photo;
     img.alt = "";
     img.loading = "lazy";
-    const about = el("div", "about");
-    about.id = `about-${cards.length}`;
-    card.setAttribute("aria-controls", about.id);
-    about.append(el("p", "tag", person.tag), ...person.bio.split("\n\n").map((text) => el("p", "", text)));
-    card.append(img);
-    const frame = el("div", "frame");
-    frame.append(card, about);
-    frame.addEventListener("click", () => {
-      const open = card.getAttribute("aria-expanded") !== "true";
-      closeCards(card);
-      card.setAttribute("aria-expanded", String(open));
-    });
-    cards.push(card);
-    item.append(frame, el("b", "", person.name), el("span", "", person.role));
+    const more = el("span", "more");
+    more.append(el("i", "on-touch", "Tap to read more"), el("i", "on-mouse", "Click to read more"));
+    card.append(img, more);
+    card.addEventListener("click", () => openProfile(side, i));
+    item.append(card, el("b", "", person.name), el("span", "", person.role));
     $(list).append(item);
   }));
-  document.addEventListener("keydown", (event) => event.key === "Escape" && closeCards());
-  document.addEventListener("click", (event) => !event.target.closest(".member") && closeCards());
+
+  const profile = $("#profile");
+  const profileTrack = $("#profileTrack");
+  const prevPerson = $("#profilePrev");
+  const nextPerson = $("#profileNext");
+  let slides = [];
+  const personShown = () => Math.round(profileTrack.scrollLeft / profileTrack.clientWidth);
+  const updateProfile = () => {
+    const i = Math.min(personShown(), slides.length - 1);
+    prevPerson.disabled = i === 0; // the carousel stops at the first and last person of the side
+    nextPerson.disabled = i === slides.length - 1;
+    $("#profileCount").textContent = `${i + 1} of ${slides.length}`;
+    slides.forEach((slide, j) => slide.setAttribute("aria-hidden", String(j !== i)));
+  };
+  const openProfile = (side, index) => {
+    $("#profileSide").textContent = sideName[side];
+    slides = W.party[side].map((person, i) => {
+      const slide = el("article", "slide");
+      slide.setAttribute("aria-label", `${person.name}, ${i + 1} of ${W.party[side].length}`);
+      const img = el("img");
+      img.src = person.photo;
+      img.alt = person.name;
+      const text = el("div", "slide-text");
+      text.append(el("h3", "", person.name), el("p", "slide-role", person.role), el("p", "slide-tag", person.tag),
+        ...person.bio.split("\n\n").map((words) => el("p", "", words)));
+      slide.append(img, text);
+      return slide;
+    });
+    profileTrack.replaceChildren(...slides);
+    profile.showModal();
+    profileTrack.scrollTo({ left: index * profileTrack.clientWidth, behavior: "instant" });
+    updateProfile();
+    profileTrack.focus({ preventScroll: true });
+  };
+  const step = (direction) => profileTrack.scrollBy({ left: direction * profileTrack.clientWidth, behavior: still ? "auto" : "smooth" });
+  prevPerson.addEventListener("click", () => step(-1));
+  nextPerson.addEventListener("click", () => step(1));
+  profileTrack.addEventListener("scroll", () => requestAnimationFrame(updateProfile), { passive: true });
+  profile.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") step(-1);
+    if (event.key === "ArrowRight") step(1);
+  });
+  $("#profileClose").addEventListener("click", () => profile.close());
+  profile.addEventListener("click", (event) => event.target === profile && profile.close()); // click outside closes
+  addEventListener("resize", () => profile.open && profileTrack.scrollTo({ left: personShown() * profileTrack.clientWidth, behavior: "instant" }));
 
   W.stays.forEach((stay) => {
     const item = el("li", "reveal");
@@ -321,7 +354,32 @@
       reveal.unobserve(node);
     });
   }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".reveal, .scene").forEach((node) => reveal.observe(node));
+  const startReveals = () => document.querySelectorAll(".reveal, .scene").forEach((node) => reveal.observe(node));
+
+  /* ---------- Loading screen ----------
+     Stays up until the fonts and first photos are ready (and long enough to enjoy the rings drawing),
+     then fades away while the page comes in. Shorter on a second visit in the same session. */
+  const loaderBar = $("#loaderBar");
+  const ready = (img) => (img.complete ? Promise.resolve() : new Promise((done) => {
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  }));
+  const waits = [document.fonts ? document.fonts.ready : Promise.resolve(), ...[...track.querySelectorAll("img")].slice(0, 3).map(ready)];
+  let doneCount = 0;
+  waits.forEach((wait) => wait.then(() => (loaderBar.style.width = `${10 + (90 * ++doneCount) / waits.length}%`)));
+  let seenBefore = false;
+  try {
+    seenBefore = sessionStorage.getItem("loaded") === "yes";
+    sessionStorage.setItem("loaded", "yes");
+  } catch {}
+  const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+  Promise.race([Promise.all([...waits, pause(still || seenBefore ? 700 : 2600)]), pause(7000)]).then(async () => {
+    loaderBar.style.width = "100%";
+    await pause(250);
+    document.documentElement.classList.add("ready");
+    setTimeout(() => $("#loader").remove(), 1400);
+    setTimeout(startReveals, 400);
+  });
 
   /* ---------- Add to calendar (both events) ---------- */
   $("#calendar").addEventListener("click", () => {
