@@ -223,7 +223,7 @@
       words.append(el("p", "hymn-soon", "The words will be added here soon."));
     }
     slide.append(el("p", "hymn-when", hymn.when), el("h3", "hymn-title", hymn.title),
-      el("p", "hymn-by", hymn.by), el("p", "hymn-first", `“${hymn.firstLine}”`), words);
+      el("p", "hymn-first", `“${hymn.firstLine}”`), words);
 
     const tab = el("button", "hymn-tab");
     tab.type = "button";

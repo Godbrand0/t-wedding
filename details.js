@@ -5,7 +5,7 @@
 */
 window.WEDDING = {
   names: ["Purdam", "Bolaji"],
-  hashtag: "#MeetsTheOrundamis",
+  hashtag: "#MeetTheOrundamis",
   date: "2026-12-19",        // year-month-day
   utcOffset: "+01:00",       // Nigeria time
   place: "Katon Rikkos, Plateau",
@@ -41,7 +41,7 @@ window.WEDDING = {
   backdrop: [
     ["photos/af7e36ad-a469-4172-bc30-430f981a6b71.jpg", "photos/c3ca2f3b-142a-4d24-8251-4fa2d4f7ffc3.jpg"],
     ["photos/d58923b0-b26d-11f1-b8e2-29b46130a060-IMG_7625.jpg", "photos/159216e2-ac17-4e8c-b111-f2969520b474.jpg"],
-    ["photos/b0e7d654-0f52-4b77-9e11-1206480c8a19.jpg", "photos/dc58c6df-3053-4966-bcd9-a911a4650216.jpg"],
+    ["photos/48bb08f7-8d7b-4fb7-93db-b406f07128cb.jpg", "photos/dc58c6df-3053-4966-bcd9-a911a4650216.jpg"],
     ["photos/d60d59c0-b26b-11f1-b8e2-29b46130a060-IMG_0499.jpg", "photos/58a0f670-b6dc-4691-863e-22c0c986f871.jpg"],
     ["photos/9bf7b9a4-6b7c-4e8e-a489-e5025bbac0e2.jpg", "photos/b9a19470-0664-402f-a64d-c2a3e700cb96.jpg"],
   ],
@@ -66,7 +66,6 @@ window.WEDDING = {
       when: "Processional hymn",
       title: "Goodness of God",
       firstLine: "I love You, Lord, for Your mercy never fails me",
-      by: "Ed Cash, Jason Ingram, Ben Fielding, Brian Johnson & Jenn Johnson",
       lyrics: [
         "Verse 1\nI love You, Lord\nFor Your mercy never fails me\nAll my days, I've been held in Your hands\nFrom the moment that I wake up\nUntil I lay my head\nOh, I will sing of the goodness of God",
         "Chorus\n'Cause all my life You have been faithful\nAnd all my life You have been so, so good\nWith every breath that I am able\nOh, I will sing of the goodness of God",
@@ -81,7 +80,6 @@ window.WEDDING = {
       when: "Congregational hymn",
       title: "In Christ Alone",
       firstLine: "In Christ alone my hope is found",
-      by: "Keith Getty & Stuart Townend",
       lyrics: [
         "Verse 1\nIn Christ alone my hope is found,\nHe is my light, my strength, my song;\nThis Cornerstone, this solid Ground,\nFirm through the fiercest drought and storm.\nWhat heights of love, what depths of peace,\nWhen fears are stilled, when strivings cease!\nMy Comforter, my All in All,\nHere in the love of Christ I stand.",
         "Verse 2\nIn Christ alone! Who took on flesh\nFullness of God in helpless babe!\nThis gift of love and righteousness\nScorned by the ones He came to save:\nTill on that cross as Jesus died,\nThe wrath of God was satisfied –\nFor every sin on Him was laid;\nHere in the death of Christ I live.",
@@ -93,7 +91,6 @@ window.WEDDING = {
       when: "Recessional hymn",
       title: "Heaven Came Down",
       firstLine: "O what a wonderful, wonderful day",
-      by: "John W. Peterson",
       lyrics: [
         "Verse 1\nO what a wonderful, wonderful day,\nday I will never forget;\nAfter I’d wandered in darkness away,\nJesus my Savior I met.\nO what a tender, compassionate friend,\nHe met the need of my heart;\nShadows dispelling, with joy I am telling,\nHe made all the darkness depart.",
         "Chorus\nHeaven came down and glory filled my soul,\n(filled my soul)\nWhen at the cross the Savior made me whole;\n(made me whole)\nMy sins were washed away and my night was turned to day,\nHeaven came down and glory filled my soul! (filled my soul)",
@@ -243,7 +240,7 @@ window.WEDDING = {
     ["Where can I park?", "A dedicated parking team will guide you to the parking area when you arrive. There is ample space for cars, so you can arrive with ease and enjoy the celebration."],
     ["What should I wear?", "Check our asoebi for each family. Contact the couple for more info."],
     ["Is the wedding indoors or outdoors?", "Our wedding ceremony and reception are both indoors."],
-    ["Can we take photos with our phones and cameras?", "Yes! We’d love for you to capture and share your favourite moments. Tag #MeetsTheOrundamis when posting, and upload them right here on this page so we can relive them long after the celebration."],
+    ["Can we take photos with our phones and cameras?", "Yes! We’d love for you to capture and share your favourite moments. Tag #MeetTheOrundamis when posting, and upload them right here on this page so we can relive them long after the celebration."],
   ],
   contacts: [
     ["Francis", "08131677661"],
