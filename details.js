@@ -148,29 +148,25 @@ window.WEDDING = {
         bio: "For the groom and Selu, their journey began in 2017 in Winnipeg, where their mutual love for soccer brought them together. What started on the football field gradually grew into a lasting friendship, with shared experiences that extended beyond the game. Selu was not just a friend; he was also part of the groom’s entrepreneurial journey, modelling for Bolshore Jerseys, the groom’s jersey business, and supporting the vision from its early days. Today, Selu is a General Contractor and a proud farmer, cultivating ginger, rice, and cassava. As the groom takes another significant step in life, having Selu stand beside him as his best man is a reflection of a friendship that has grown through the years and remained true through every season.",
       },
       {
-        name: "Kim Olajufaye", role: "Groomsman", photo: "photos/party-kim.jpg",
-        tag: "The groom’s friend from Dayspring Church",
-        bio: "Kim and the groom met at Dayspring Church, where they became close friends and went on to build the church’s very first Protocol Department together. That season shaped them, and they’ve stayed tightly connected ever since. Kim is also a Captain for a major airline, disciplined, dependable, and deeply committed to excellence. I’m grateful to have him standing with me for this special chapter.",
-      },
-      {
-        name: "Gbenga Afolabi", role: "Groomsman", photo: "photos/party-gbenga.jpg",
-        tag: "The groom’s true Day 1",
-        bio: "The groom’s true Day 1. Gbenga and the groom met in 2017 while working together, and they’ve been through quite a lot side by side since then. From the very beginning, his drive, zeal, and hunger to achieve have always stood out, qualities that make him genuinely admirable. Today, Gbenga is an Aeronautical Engineer, a testament to his discipline and ambition. We’re so glad to have him beside us on our special day.",
-      },
-      {
         name: "Muizz Gbadamosi", role: "Groomsman", photo: "photos/party-muizz.jpg",
         tag: "Friend to both of them, and the one who knows the whole story",
         bio: "Muiz is a genuine and dependable friend to the couple. He met the bride in 2017 and became close with the groom in 2022, and over the years, that friendship has grown into a strong bond between the three of them.\n\nHis friendship with the groom has been built on a shared love for Arsenal, football, and, of course, plenty of banter. Their competitive spirit has even extended to FPL, where they regularly battle it out and thoroughly enjoy the rivalry.\n\nMuiz is also the only groomsman who knows the full story of how the couple’s relationship began, having been supportive of them from the very beginning. His loyalty and friendship have made him an important part of their journey, and they are delighted to have him standing beside them as they begin this next chapter.\n\nHe is currently a Software Engineer and, fortunately for everyone, has managed to resist turning the wedding website into a software project.",
       },
       {
-        name: "Mofe Akperi", role: "Groomsman", photo: "photos/party-mofe.jpg",
-        tag: "The groom’s brother from NYSC days",
-        bio: "Mofe, the groom’s brother from those unforgettable NYSC days. The Groom and Mofe met in Lokoja, Kogi State during NYSC in 2015, and vibed instantly 😂. They lived together throughout that season, and from then on, Mofe has been nothing short of a brother: loyal, steady, and always present. Today, he’s the Regional Manager (North) at Lending Automation. They’ve come a long way since those NYSC days, and we’re truly happy to have him standing with us for this special chapter.",
+        name: "Tomiwa Orundami", role: "Groomsman", photo: "photos/party-tomiwa.jpg",
+        tag: "Standing with the groom on the big day",
+        bio: "More about Tomiwa is coming soon.", // TODO: add Tomiwa's tag and write-up
       },
       {
-        name: "Ahmad Hamis", role: "Groomsman", photo: "photos/party-ahmad.jpg",
-        tag: "The groom’s classmate from the University of Manitoba",
-        bio: "Ahmad, the groom’s brilliant brother from U of M. The Groom and Ahmad met at the University of Manitoba in Canada through a class they took together 😂. From that first connection, Ahmad’s intelligence stood out immediately; he remains one of the sharpest minds the groom has ever encountered. Their friendship is special because every catch‑up feels effortless, like they were just talking yesterday. Ahmad is currently a Technical Advisor to the Managing Director on the REA’s Technical Advisory Team, an agency under the Ministry of Power. We are so glad to have him beside us on our special day.",
+        name: "Tobi Orundami", role: "Groomsman", photo: "photos/party-tobi.jpg",
+        tag: "Standing with the groom on the big day",
+        bio: "More about Tobi is coming soon.", // TODO: add Tobi's tag and write-up
+      },
+      {
+        // TODO: Kanye's full name and picture are on the way. Replace photos/party-kanye.jpg with his photo.
+        name: "Kanye", role: "Groomsman", photo: "photos/party-kanye.jpg",
+        tag: "Standing with the groom on the big day",
+        bio: "More about Kanye is coming soon.",
       },
     ],
   },
