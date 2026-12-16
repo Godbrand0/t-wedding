@@ -11,7 +11,7 @@
   <meta property="og:title" content="Purdam &amp; Bolaji 💍 December 19, 2026">
   <meta property="og:description" content="You’re invited! Tap to see the order of events and share your pictures.">
   <meta property="og:image" content="photos/4297bc3b-ddd3-46e9-9c31-a1c0998af474.jpg">
-  <meta name="theme-color" content="#e8e4e0">
+  <meta name="theme-color" content="#f3e9e1">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,64 +35,82 @@
     </div>
   </div>
 
-  <!-- Hand-drawn vines, leaves, flowers and hearts used around the page (placed by script.js) -->
+  <!-- Hand-drawn vines, leaves, flowers, buds and berries used around the page (placed by script.js) -->
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <g id="leaf">
-        <path pathLength="1" d="M0 0C6-7 17-8 26 0C17 8 6 7 0 0Z" fill="#b5bca8"/>
-        <path pathLength="1" d="M2 0C9-1 15-1 22 0" fill="none"/>
+      <!-- Colours from the couple's palette: cream, peach, coral, latte, rain, eucalyptus -->
+      <g id="leaf" style="fill: var(--leaf, #a3a893)">
+        <path pathLength="1" d="M0 0C6-7 17-8 26 0C17 8 6 7 0 0Z" stroke="#7d8270" stroke-width=".5"/>
+        <path pathLength="1" d="M2 0C9-1 15-1 22 0" fill="none" stroke="#7d8270" stroke-width=".6"/>
       </g>
       <g id="bloom">
-        <g fill="#ecd3cd">
+        <g style="fill: var(--petal, #f5c4ad)" stroke="#d36d55" stroke-width=".5" stroke-opacity=".45">
           <path pathLength="1" d="M0 0C-5-6-4-12 0-13C4-12 5-6 0 0Z"/>
           <path pathLength="1" d="M0 0C-5-6-4-12 0-13C4-12 5-6 0 0Z" transform="rotate(72)"/>
           <path pathLength="1" d="M0 0C-5-6-4-12 0-13C4-12 5-6 0 0Z" transform="rotate(144)"/>
           <path pathLength="1" d="M0 0C-5-6-4-12 0-13C4-12 5-6 0 0Z" transform="rotate(216)"/>
           <path pathLength="1" d="M0 0C-5-6-4-12 0-13C4-12 5-6 0 0Z" transform="rotate(288)"/>
         </g>
-        <circle pathLength="1" r="2.6" fill="#c9a27e"/>
+        <g style="fill: var(--inner, #f8efea)" opacity=".75" stroke="none">
+          <path pathLength="1" d="M0 0C-3-4-2-7 0-8C2-7 3-4 0 0Z" transform="rotate(36)"/>
+          <path pathLength="1" d="M0 0C-3-4-2-7 0-8C2-7 3-4 0 0Z" transform="rotate(108)"/>
+          <path pathLength="1" d="M0 0C-3-4-2-7 0-8C2-7 3-4 0 0Z" transform="rotate(180)"/>
+          <path pathLength="1" d="M0 0C-3-4-2-7 0-8C2-7 3-4 0 0Z" transform="rotate(252)"/>
+          <path pathLength="1" d="M0 0C-3-4-2-7 0-8C2-7 3-4 0 0Z" transform="rotate(324)"/>
+        </g>
+        <circle pathLength="1" r="2.6" fill="#d9956a" stroke="none"/>
+        <circle pathLength="1" r="1.1" fill="#b8704a" stroke="none"/>
       </g>
-      <g id="heart">
-        <path pathLength="1" d="M0 4C-3-1-9 0-8 5C-7 9-2 11 0 14C2 11 7 9 8 5C9 0 3-1 0 4Z" fill="#d49e9a"/>
+      <g id="bud">
+        <path pathLength="1" d="M0 0C-3-3-3-8 0-10C3-8 3-3 0 0Z" style="fill: var(--petal, #d36d55)" stroke="none"/>
+        <path pathLength="1" d="M0 0C-2-1-4-3-4-5M0 0C2-1 4-3 4-5" fill="none" stroke="#7d8270" stroke-width=".7"/>
       </g>
+      <g id="berry" fill="#d9956a" stroke="none"><circle pathLength="1" r="1.6"/><circle pathLength="1" cx="3.4" cy="-1.6" r="1.3"/><circle pathLength="1" cx="1.2" cy="-4.4" r="1.1"/></g>
       <g id="branch">
         <path pathLength="1" fill="none" d="M2 2C50 6 110 4 168 20C200 29 222 44 214 60C208 72 192 66 196 56C199 49 208 52 206 58"/>
         <path pathLength="1" fill="none" d="M58 7C62 26 84 32 88 20C91 11 80 9 79 17"/>
         <path pathLength="1" fill="none" d="M128 12C122 34 140 46 150 38C157 32 150 24 144 30"/>
         <path pathLength="1" fill="none" d="M100 8C104 -2 116 -4 118 2C119 7 112 8 112 4"/>
         <use href="#leaf" transform="translate(30 4) rotate(-25)"/>
-        <use href="#leaf" transform="translate(72 6) rotate(28)"/>
+        <use href="#leaf" transform="translate(72 6) rotate(28)" style="--leaf: #c9d6d2"/>
         <use href="#leaf" transform="translate(108 8) rotate(-22) scale(.85)"/>
-        <use href="#leaf" transform="translate(160 18) rotate(38) scale(.9)"/>
+        <use href="#leaf" transform="translate(160 18) rotate(38) scale(.9)" style="--leaf: #c9d6d2"/>
         <use href="#leaf" transform="translate(186 30) rotate(-8) scale(.7)"/>
-        <use href="#heart" transform="translate(150 44) scale(.75)"/>
+        <use href="#leaf" transform="translate(140 10) rotate(-35) scale(.7)" style="--leaf: #b9c2b4"/>
+        <use href="#bud" transform="translate(150 40) rotate(160) scale(.9)"/>
+        <use href="#berry" transform="translate(88 24)"/>
+        <use href="#bloom" transform="translate(206 58) scale(.5)" style="--petal: #d36d55; --inner: #f5c4ad"/>
       </g>
       <symbol id="vine" viewBox="-4 -4 240 240" overflow="visible">
         <use href="#branch"/>
         <use href="#branch" transform="matrix(0 1 1 0 0 0)"/>
-        <use href="#bloom" transform="translate(22 22) scale(1.35)"/>
-        <use href="#bloom" transform="translate(50 16) scale(.7)"/>
-        <use href="#heart" transform="translate(14 46) scale(.8)"/>
+        <use href="#bloom" transform="translate(22 22) scale(1.45)"/>
+        <use href="#bloom" transform="translate(50 15) scale(.85)" style="--petal: #d36d55; --inner: #f5c4ad"/>
+        <use href="#bloom" transform="translate(15 50) scale(.75)" style="--petal: #d9956a; --inner: #f8efea"/>
         <use href="#bloom" transform="translate(16 92) scale(.6)"/>
-        <use href="#bloom" transform="translate(120 6) scale(.55)"/>
-        <use href="#heart" transform="translate(88 22) scale(.6)"/>
+        <use href="#bloom" transform="translate(120 6) scale(.6)" style="--petal: #d36d55; --inner: #f5c4ad"/>
+        <use href="#bloom" transform="translate(90 18) scale(.5)" style="--petal: #d9956a; --inner: #f8efea"/>
+        <use href="#bud" transform="translate(40 38) rotate(135) scale(.8)"/>
+        <use href="#berry" transform="translate(34 6)"/>
+        <use href="#berry" transform="translate(6 34) rotate(90)"/>
       </symbol>
       <g id="fhalf">
         <path pathLength="1" fill="none" d="M148 24C130 34 110 14 90 22C70 30 50 16 16 22"/>
         <path pathLength="1" fill="none" d="M90 22C88 10 74 8 72 16C71 22 78 23 79 18"/>
         <path pathLength="1" fill="none" d="M50 19C54 30 42 36 38 30C35 25 41 23 43 27"/>
         <use href="#leaf" transform="translate(122 25) rotate(200) scale(.7)"/>
-        <use href="#leaf" transform="translate(64 25) rotate(165) scale(.6)"/>
+        <use href="#leaf" transform="translate(64 25) rotate(165) scale(.6)" style="--leaf: #c9d6d2"/>
         <use href="#leaf" transform="translate(30 21) rotate(190) scale(.55)"/>
-        <use href="#bloom" transform="translate(106 18) scale(.45)"/>
+        <use href="#bloom" transform="translate(106 18) scale(.5)" style="--petal: #d36d55; --inner: #f5c4ad"/>
+        <use href="#berry" transform="translate(46 14) scale(.8)"/>
       </g>
       <symbol id="flourish" viewBox="0 0 320 44" overflow="visible">
         <use href="#fhalf"/>
         <use href="#fhalf" transform="matrix(-1 0 0 1 320 0)"/>
-        <use href="#heart" transform="translate(160 12) scale(1.1)"/>
+        <use href="#bloom" transform="translate(160 22) scale(.85)"/>
       </symbol>
       <!-- A vine that repeats down the edges of the page -->
-      <pattern id="climb" width="60" height="220" patternUnits="userSpaceOnUse" stroke="#5e525a" stroke-width="1.2" stroke-linecap="round">
+      <pattern id="climb" width="60" height="220" patternUnits="userSpaceOnUse" stroke="#7d8270" stroke-width="1.2" stroke-linecap="round">
         <path fill="none" d="M30 0C30 25 48 30 48 55C48 80 30 85 30 110C30 135 12 140 12 165C12 190 30 195 30 220"/>
         <path fill="none" d="M48 62C58 70 58 84 50 84C44 84 46 76 50 78"/>
         <path fill="none" d="M12 172C2 180 2 194 10 194C16 194 14 186 10 188"/>
@@ -101,7 +119,8 @@
         <use href="#leaf" transform="translate(13 158) rotate(215) scale(.8)"/>
         <use href="#leaf" transform="translate(20 132) rotate(140) scale(.7)"/>
         <use href="#bloom" transform="translate(30 110) scale(.6)"/>
-        <use href="#heart" transform="translate(38 10) scale(.55)"/>
+        <use href="#berry" transform="translate(38 10)"/>
+        <use href="#bud" transform="translate(48 62) rotate(200) scale(.7)"/>
       </pattern>
     </defs>
   </svg>
@@ -118,6 +137,7 @@
     <nav class="nav" id="nav" aria-label="Sections">
       <a href="#welcome">Welcome</a>
       <a href="#programme">Order of Service</a>
+      <a href="#hymns">Hymns</a>
       <a href="#story">Our Story</a>
       <a href="#party">Wedding Party</a>
       <a href="#stay">Where to Stay</a>
@@ -161,6 +181,13 @@
         <p class="sub" data-date></p>
         <div id="parts"></div>
         <p><button class="link" id="calendar" type="button">Add to my calendar</button></p>
+      </section>
+
+      <section class="panel" id="hymns" data-bg="4">
+        <h2 class="script">Hymns</h2>
+        <p class="hint">Swipe or use the tabs to move between the hymns. Each one scrolls on its own.</p>
+        <div class="hymn-tabs" id="hymnTabs" role="tablist" aria-label="Hymns"></div>
+        <div class="hymn-track" id="hymnTrack"></div>
       </section>
 
       <section class="panel" id="story" data-bg="2">
