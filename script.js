@@ -34,6 +34,12 @@
   document.querySelectorAll("[data-rsvp]").forEach((a) => (a.href = W.rsvp));
   document.querySelectorAll("[data-registry]").forEach((a) => (a.href = W.registry));
   $("#welcomeText").append(...W.welcome.map((line) => el("p", "", line)));
+  // The families' invitation, as worded on the printed card, after the "You're invited" line
+  const families = el("div", "families");
+  families.append(el("p", "families-say", "The families of"), el("p", "families-names", W.families.bride),
+    el("p", "families-say", "with"), el("p", "families-names", W.families.groom),
+    el("p", "families-say", "cordially invite you to the wedding of their children"));
+  $("#welcomeText").firstElementChild.after(families);
 
   /* ---------- Carousel ---------- */
   const track = $("#track");
@@ -190,6 +196,50 @@
   };
   tick();
   setInterval(tick, 1000);
+
+  /* ---------- Hymns ----------
+     One slide per hymn, with tabs to jump between them. Each hymn's words scroll on their own,
+     so the section stays short. */
+  const hymnTrack = $("#hymnTrack");
+  const hymnTabs = $("#hymnTabs");
+  hymnTrack.append(...W.hymns.map((hymn, i) => {
+    const slide = el("article", "hymn");
+    slide.id = `hymn-${i}`;
+    slide.setAttribute("role", "tabpanel");
+    slide.setAttribute("aria-label", `${hymn.when}: ${hymn.title}`);
+    const words = el("div", "hymn-words");
+    words.tabIndex = 0; // so keyboard users can scroll the words
+    if (hymn.lyrics.length) {
+      hymn.lyrics.forEach((verse) => {
+        const lines = verse.split("\n");
+        // A first line like "Verse 1", "Chorus", "Bridge (sing twice)" or "Ending" becomes a small label
+        const label = /^(verse\b.*|chorus\b.*|refrain\b.*|bridge\b.*|ending\b.*|tag\b.*)$/i.test(lines[0].trim()) ? lines.shift().trim() : "";
+        const block = el("p", /^(chorus|refrain|bridge)/i.test(label) ? "chorus" : "");
+        if (label) block.append(el("span", "chorus-label", label));
+        lines.forEach((line, k) => block.append(...(k ? [el("br"), line] : [line])));
+        words.append(block);
+      });
+    } else {
+      words.append(el("p", "hymn-soon", "The words will be added here soon."));
+    }
+    slide.append(el("p", "hymn-when", hymn.when), el("h3", "hymn-title", hymn.title),
+      el("p", "hymn-by", hymn.by), el("p", "hymn-first", `“${hymn.firstLine}”`), words);
+
+    const tab = el("button", "hymn-tab");
+    tab.type = "button";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", slide.id);
+    tab.append(el("span", "", hymn.when.replace(/ hymn$/i, "")), el("b", "", hymn.title));
+    tab.addEventListener("click", () => hymnTrack.scrollTo({ left: i * hymnTrack.clientWidth, behavior: still ? "auto" : "smooth" }));
+    hymnTabs.append(tab);
+    return slide;
+  }));
+  const markHymn = () => {
+    const shownHymn = Math.round(hymnTrack.scrollLeft / hymnTrack.clientWidth);
+    [...hymnTabs.children].forEach((tab, j) => tab.setAttribute("aria-selected", String(j === shownHymn)));
+  };
+  hymnTrack.addEventListener("scroll", () => requestAnimationFrame(markHymn), { passive: true });
+  markHymn();
 
   /* ---------- Story, party, stay, Q&A ---------- */
   $("#storyText").append(...W.story.map((text) => el("p", "reveal", text)));

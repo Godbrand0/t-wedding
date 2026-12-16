@@ -12,6 +12,12 @@ window.WEDDING = {
   rsvp: "https://withjoy.com/purdam-and-bolaji/rsvp",
   registry: "https://withjoy.com/purdam-and-bolaji/registrylinks",
 
+  // From the invitation card
+  families: {
+    bride: "Late Comp. Waindu J. Multhafu Bullet (Rtd.) and Mrs Tabitha Waindu Multhafu",
+    groom: "Pastor Babatunde and Pastor Mrs Olufunke Orundami",
+  },
+
   welcome: [
     "You’re Invited! 🤍",
     "Join us as we celebrate love, family, friendship, and the beginning of a beautiful new chapter with our Lord.",
@@ -45,21 +51,75 @@ window.WEDDING = {
     Each part runs from "start" to "end"; the countdown uses these.
     ⚠ The items inside each part are a DRAFT: please check them with the couple.
   */
+  /*
+    Hymns for the church wedding. They show as slides in the Hymns section.
+    Paste the words from the Open Heavens hymns into "lyrics": one string per verse or chorus,
+    with \n between lines. A first line of "Verse 1", "Chorus", "Bridge" or "Ending" (anything in brackets after it is fine)
+    becomes a small label, and choruses and bridges are set in italics. For example:
+      lyrics: [
+        "Verse 1 line one\nVerse 1 line two",
+        "Chorus\nChorus line one\nChorus line two",
+      ],
+  */
+  hymns: [
+    {
+      when: "Processional hymn",
+      title: "Goodness of God",
+      firstLine: "I love You, Lord, for Your mercy never fails me",
+      by: "Ed Cash, Jason Ingram, Ben Fielding, Brian Johnson & Jenn Johnson",
+      lyrics: [
+        "Verse 1\nI love You, Lord\nFor Your mercy never fails me\nAll my days, I've been held in Your hands\nFrom the moment that I wake up\nUntil I lay my head\nOh, I will sing of the goodness of God",
+        "Chorus\n'Cause all my life You have been faithful\nAnd all my life You have been so, so good\nWith every breath that I am able\nOh, I will sing of the goodness of God",
+        "Verse 2\nI love Your voice\nYou have led me through the fire\nAnd in darkest night You are close like no other\nI've known You as a Father\nI've known You as a Friend\nAnd I have lived in the goodness of God",
+        "Chorus\n'Cause all my life You have been faithful\nAnd all my life You have been so, so good\nWith every breath that I am able\nOh, I will sing of the goodness of God",
+        "Bridge (sing twice)\nYour goodness is running after, it's running after me\nYour goodness is running after, it's running after me\nWith my life laid down, I surrender now\nI give You everything\nYour goodness is running after, it's running after me",
+        "Chorus\n'Cause all my life You have been faithful\nAnd all my life You have been so, so good\nWith every breath that I am able\nOh, I will sing of the goodness of God",
+        "Ending\nI'm gonna sing of the goodness of God\nI'm gonna sing of the goodness of God",
+      ],
+    },
+    {
+      when: "Congregational hymn",
+      title: "In Christ Alone",
+      firstLine: "In Christ alone my hope is found",
+      by: "Keith Getty & Stuart Townend",
+      lyrics: [
+        "Verse 1\nIn Christ alone my hope is found,\nHe is my light, my strength, my song;\nThis Cornerstone, this solid Ground,\nFirm through the fiercest drought and storm.\nWhat heights of love, what depths of peace,\nWhen fears are stilled, when strivings cease!\nMy Comforter, my All in All,\nHere in the love of Christ I stand.",
+        "Verse 2\nIn Christ alone! Who took on flesh\nFullness of God in helpless babe!\nThis gift of love and righteousness\nScorned by the ones He came to save:\nTill on that cross as Jesus died,\nThe wrath of God was satisfied –\nFor every sin on Him was laid;\nHere in the death of Christ I live.",
+        "Verse 3\nThere in the ground His body lay\nLight of the world by darkness slain:\nThen bursting forth in glorious Day\nUp from the grave He rose again!\nAnd as He stands in victory\nSin’s curse has lost its grip on me,\nFor I am His and He is mine –\nBought with the precious blood of Christ.",
+        "Verse 4\nNo guilt in life, no fear in death,\nThis is the power of Christ in me;\nFrom life’s first cry to final breath.\nJesus commands my destiny.\nNo power of hell, no scheme of man,\nCan ever pluck me from His hand;\nTill He returns or calls me home,\nHere in the power of Christ I’ll stand.",
+      ],
+    },
+    {
+      when: "Recessional hymn",
+      title: "Heaven Came Down",
+      firstLine: "O what a wonderful, wonderful day",
+      by: "John W. Peterson",
+      lyrics: [
+        "Verse 1\nO what a wonderful, wonderful day,\nday I will never forget;\nAfter I’d wandered in darkness away,\nJesus my Savior I met.\nO what a tender, compassionate friend,\nHe met the need of my heart;\nShadows dispelling, with joy I am telling,\nHe made all the darkness depart.",
+        "Chorus\nHeaven came down and glory filled my soul,\n(filled my soul)\nWhen at the cross the Savior made me whole;\n(made me whole)\nMy sins were washed away and my night was turned to day,\nHeaven came down and glory filled my soul! (filled my soul)",
+        "Verse 2\nBorn of the Spirit with life from above into God’s family divine,\nJustified fully thru Calvary’s love,\nO what a standing is mine!\nAnd the transaction so quickly was made,\nwhen as a sinner I came,\nTook of the offer, of grace He did proffer,\nHe saved me, O praise His dear name!",
+        "Chorus\nHeaven came down and glory filled my soul,\n(filled my soul)\nWhen at the cross the Savior made me whole;\n(made me whole)\nMy sins were washed away and my night was turned to day,\nHeaven came down and glory filled my soul! (filled my soul)",
+        "Verse 3\nNow I’ve a hope that will surely endure after the passing of time;\nI have a future in heaven for sure there in those mansions sublime.\nAnd it’s because of that wonderful day,\nwhen at the cross I believed;\nRiches eternal and blessings supernal,\nfrom His precious hand I received.",
+        "Chorus\nHeaven came down and glory filled my soul,\n(filled my soul)\nWhen at the cross the Savior made me whole;\n(made me whole)\nMy sins were washed away and my night was turned to day,\nHeaven came down and glory filled my soul! (filled my soul)",
+      ],
+    },
+  ],
+
   parts: [
     {
       name: "Church Wedding",
       venue: "ECWA Plateau Church",
-      address: "Plateau State",
+      address: "Liberty Dam Road, Katon Rikkos, Jos, Plateau State",
       start: "11:00",
       end: "13:00",
       events: [
         { time: "10:30", title: "Guests arrive & are seated" },
-        { time: "11:00", title: "Arrival of the bride", note: "All rise" },
+        { time: "11:00", title: "Arrival of the bride", note: "All rise · Processional hymn: Goodness of God" },
         { time: "11:15", title: "Praise & worship" },
         { time: "11:35", title: "Sermon" },
         { time: "12:00", title: "Exchange of vows & rings" },
         { time: "12:20", title: "Signing of the register & blessing" },
-        { time: "12:40", title: "Recessional & photographs" },
+        { time: "12:40", title: "Recessional & photographs", note: "Recessional hymn: Heaven Came Down" },
       ],
     },
     {
@@ -154,19 +214,19 @@ window.WEDDING = {
       },
       {
         name: "Tomiwa Orundami", role: "Groomsman", photo: "photos/party-tomiwa.jpg",
-        tag: "Standing with the groom on the big day",
-        bio: "More about Tomiwa is coming soon.", // TODO: add Tomiwa's tag and write-up
+        tag: "The groom’s cousin, newly qualified doctor",
+        bio: "Tomiwa is the groom’s cousin, but the groom has always taken him as a junior brother. Being the older one, the groom has always looked out for him and cared for him, and over the years that care has grown into a real friendship, one he shares with the rest of the siblings too.\n\nTomiwa graduated from medical school this year and is now a medical doctor, and he is coming all the way from Australia to celebrate with the couple. The groom asked him to stand on the train so he can be close to this moment and be prepared for what is to come in his own life. We are so proud of him and so glad to have him with us.",
       },
       {
         name: "Tobi Orundami", role: "Groomsman", photo: "photos/party-tobi.jpg",
-        tag: "Standing with the groom on the big day",
-        bio: "More about Tobi is coming soon.", // TODO: add Tobi's tag and write-up
+        tag: "The groom’s cousin and junior brother",
+        bio: "Tobi is the groom’s cousin, and a junior brother the groom has always taken under his wing. Even though the groom is a good bit older, the two of them talk like the best of friends, and anyone who spends time with them can see how special that bond is. The groom played a big part in teaching Tobi to drive, from the fundamentals all the way to parking.\n\nTobi is cheerful, very funny and into lots of interesting things; he even played American football. It has been a joy to watch him grow into a man of God whose love for God shows in everything he does. Today he works as a tax consultant at his dad’s firm, and he also runs a contracting consultancy, finding jobs and matching them with the right contractors, from painting to pressure washing.\n\nPart of the reason the groom asked him to stand on the train is so he can see this season up close and be prepared for what is to come. He is a cousin the groom is proud to have, and a brother in every way that matters.",
       },
       {
         // TODO: Kanye's full name and picture are on the way. Replace photos/party-kanye.jpg with his photo.
         name: "Kanye", role: "Groomsman", photo: "photos/party-kanye.jpg",
-        tag: "Standing with the groom on the big day",
-        bio: "More about Kanye is coming soon.",
+        tag: "The bride’s friend, and now the groom’s too",
+        bio: "Kanye is a friend of the bride, and it was through her that the groom met him. He has been an important part of the couple’s journey from the start: supportive, dependable, and always there whenever they invite him to celebrate with them.\n\nAlong the way, he and the groom have built a special friendship of their own, with plenty of football banter, since Kanye supports Manchester United and the groom is an Arsenal man. We are so glad to have him beside us on our big day.",
       },
     ],
   },
