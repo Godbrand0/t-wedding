@@ -114,15 +114,16 @@ window.WEDDING = {
       events: [
         { time: "11:00", title: "Bridal procession", note: "All rise · Processional hymn: Goodness of God" },
         { time: "11:10", title: "Opening prayer", note: "Rev. Ray Chukwura" },
-        { time: "11:15", title: "Congregational hymn", note: "In Christ Alone · Service leaders" },
+        { time: "11:15", title: "Congregational hymn", note: "In Christ Alone · Tomiwa Orundami" },
         { time: "11:25", title: "Welcome address & greetings", note: "Rev. Ray Chukwura" },
         { time: "11:30", title: "Choir ministration", note: "Church choir" },
-        { time: "11:40", title: "Sermon", note: "Rev. Ray Chukwura" },
+        { time: "11:37", title: "Song ministration", note: "Women’s Fellowship" },
+        { time: "11:45", title: "Sermon", note: "Rev. Ray Chukwura" },
         { time: "12:00", title: "Solemnization", note: "Rev. Ray Chukwura" },
         { time: "12:15", title: "Prayer for the couple", note: "Rev. Ray Chukwura" },
         { time: "12:25", title: "Signing of the marriage register" },
         { time: "12:35", title: "Thanksgiving", note: "Band" },
-        { time: "12:45", title: "Announcements", note: "Service leaders" },
+        { time: "12:45", title: "Announcements", note: "Adariju Waindu" },
         { time: "12:50", title: "Closing prayer", note: "Rev. Ray Chukwura" },
         { time: "12:55", title: "Recession", note: "Band · Recessional hymn: Heaven Came Down" },
       ],
@@ -227,13 +228,11 @@ window.WEDDING = {
         tag: "The groom’s cousin and junior brother",
         bio: "Tobi is the groom’s cousin, and a junior brother the groom has always taken under his wing. The two of them talk like the best of friends, and anyone who spends time with them can see how special that bond is. The groom played a big part in teaching Tobi to drive, from the fundamentals all the way to parking.\n\nTobi is cheerful, very funny and into lots of interesting things; he even played American football. It has been a joy to watch him grow into a man of God whose love for God shows in everything he does. Today he works as a tax consultant at his dad’s firm.\n\nHe is a cousin the groom is proud to have, and a brother in every way that matters.",
       },
-      /* Hidden for now: Kanye's full name and picture are on the way. Remove these comment marks to show him again.
       {
-        name: "Kanye", role: "Groomsman", photo: "photos/party-kanye.jpg",
+        name: "Kanye Mukasa", role: "Groomsman", photo: "photos/party-kanye.jpg",
         tag: "The bride’s friend, and now the groom’s too",
         bio: "Kanye is a friend of the bride, and it was through her that the groom met him. He has been an important part of the couple’s journey from the start: supportive, dependable, and always there whenever they invite him to celebrate with them.\n\nAlong the way, he and the groom have built a special friendship of their own, with plenty of football banter, since Kanye supports Manchester United and the groom is an Arsenal man. We are so glad to have him beside us on our big day.",
       },
-      */
     ],
   },
 
